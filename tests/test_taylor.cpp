@@ -378,10 +378,9 @@ class TestTaylor : public Testing::ContextFixture {
             {1.0, 0.0}));
         for (double value: {-std::numeric_limits<double>::infinity(),
                             std::numeric_limits<double>::infinity()}) {
-            const auto nonfinite = ValidatedTaylorModelDP::constant(
-                1u, FloatDPBounds(ExactDouble(value), dp), swp);
             ARIADNE_TESTING_EXPECT_THROWS(std::overflow_error,
-                                          (void)evaluator.taylor(Vector<ValidatedTaylorModelDP>{nonfinite}));
+                                          (void)ValidatedTaylorModelDP::constant(
+                                              1u, FloatDPBounds(ExactDouble(value), dp), swp));
         }
         for (double weight: {-1e308, 1e308}) {
             NeuralValidatedEvaluator overflow(NeuralParameterSnapshot(
